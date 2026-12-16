@@ -42,6 +42,12 @@ public:
     }
   }
 
+  void fix_top(int a) noexcept {
+    assert(len>0);
+    arr[0] = a;
+    down(0, len);
+  }
+
   void fit() {
     if (cap == len) return;
     cap = len;

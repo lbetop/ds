@@ -32,6 +32,11 @@ public:
     return arr[head];
   }
 
+  int& front() noexcept {
+    assert(len>0);
+    return arr[head];
+  }
+
   void push(int a) {
     if (len == cap) grow();
     size_t id = head + len;
@@ -42,8 +47,8 @@ public:
 
   void pop() noexcept {
     assert(len>0);
-    if (++head == cap) head = 0;
     --len;
+    if (++head == cap) head = 0;
   }
 
   void fit() {
@@ -58,9 +63,9 @@ public:
     size_t ahead = min(len, cap-head);
     std::memcpy(tmp, arr+head, ahead*sizeof(int));
     if (ahead < len) std::memcpy(tmp+ahead, arr, (len-ahead)*sizeof(int)); 
-    head = 0;
     delete[] arr;
     arr = tmp;
+    head = 0;
     cap = len; 
   }
 private:
@@ -69,13 +74,12 @@ private:
       arr = new int[cap = 1];
       return;
     }
-    cap <<= 1;
-    int* tmp = new int[cap];
+    int* tmp = new int[cap <<= 1];
     std::memcpy(tmp, arr+head, (len-head)*sizeof(int));
     if (head) std::memcpy(tmp+len-head, arr, head*sizeof(int)); 
-    head = 0;
     delete[] arr;
     arr = tmp;
+    head = 0;
   }
 private:
   size_t head, len, cap;
