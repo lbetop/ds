@@ -1,4 +1,4 @@
 ### Data structures
-- **Heap** (Min Heap)
-- **Queue** (Ring Buffer)
-- **Deque** (Ring Buffer)
+- **Binary Heap** (Min Heap)
+- **Queue** (Dynamic Circular Queue)
+- **Deque** (Dynamic Circular Deque)
