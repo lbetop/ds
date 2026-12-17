@@ -15,11 +15,10 @@ public:
   Queue() noexcept : head(0), len(0), cap(0), arr(nullptr) {}
   Queue(size_t cap) : head(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
-  Queue(std::initializer_list<int> l) : head(0), arr(nullptr) {
-    len = cap = l.size();
-    if (len) {
-      arr = new int[len];
-      std::memcpy(arr, l.begin(), len*sizeof(int));
+  Queue(std::initializer_list<int> l) : head(0), len(l.size()), cap(len), arr(nullptr) {
+    if (cap) {
+      arr = new int[cap];
+      std::memcpy(arr, l.begin(), cap*sizeof(int));
     }
   }
 

@@ -12,11 +12,10 @@ inline size_t min(size_t a, size_t b) noexcept {
 
 class Deque {
 public:
-  Deque() noexcept : len(0), cap(0), head(0), tail(0), arr(nullptr) {}
-  Deque(size_t cap) : len(0), cap(cap), head(0), tail(0), arr(cap ? new int[cap] : nullptr) {}
+  Deque() noexcept : head(0), tail(0), len(0), cap(0), arr(nullptr) {}
+  Deque(size_t cap) : head(0), tail(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
-  Deque(std::initializer_list<int> l) : head(0), tail(0), arr(nullptr) {
-    len = cap = l.size();
+  Deque(std::initializer_list<int> l) : head(0), tail(0), len(l.size()), cap(len), arr(nullptr) {
     if (cap) {
       arr = new int[cap];
       std::memcpy(arr, l.begin(), cap*sizeof(int));
@@ -111,7 +110,7 @@ private:
     head = 0, tail = len - 1;
   }
 private:
-  size_t len, cap, head, tail;
+  size_t head, tail, len, cap;
   int* arr;
 };
 

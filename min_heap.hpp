@@ -11,12 +11,12 @@ public:
   MinHeap() noexcept : len(0), cap(0), arr(nullptr) {}
   MinHeap(size_t cap) : len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
-  MinHeap(std::initializer_list<int> l) : arr(nullptr) {
-    len = cap = l.size();
-    if (!len) return;
-    arr = new int[len];
-    std::memcpy(arr, l.begin(), len*sizeof(int));
-    for (size_t i = len/2; i-- > 0; ) down(i, len);
+  MinHeap(std::initializer_list<int> l) : len(l.size()), cap(len), arr(nullptr) {
+    if (cap) {
+      arr = new int[cap];
+      std::memcpy(arr, l.begin(), cap*sizeof(int));
+      for (size_t i = len/2; i-- > 0; ) down(i, cap);
+    }
   }
   
   ~MinHeap() { delete[] arr; }
