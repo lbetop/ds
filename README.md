@@ -8,3 +8,4 @@
 - [**Queue**](./queue.hpp) (Dynamic Circular Queue)
 - [**Deque**](./deque.hpp) (Dynamic Circular Deque)
 - [**Fenwick Tree**](./bit.hpp)
+- [**Disjoint Set**](./dsu.hpp)
