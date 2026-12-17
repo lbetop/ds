@@ -9,14 +9,15 @@
 class MinHeap {
 public:
   MinHeap() noexcept : len(0), cap(0), arr(nullptr) {}
-  MinHeap(std::size_t cap) : len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
-  MinHeap(std::initializer_list<int> l) : len(l.size()), cap(len), arr(nullptr) {
-    if (cap) {
-      arr = new int[cap];
-      std::memcpy(arr, l.begin(), cap*sizeof(int));
-      for (std::size_t i = len/2; i-- > 0; ) down(i, cap);
-    }
+  MinHeap(std::size_t cap) : len(0), cap(cap), arr(new int[cap]) {
+    assert(cap>0);
+  }
+
+  MinHeap(std::initializer_list<int> l) : len(l.size()), cap(len), arr(new int[cap]) {
+    assert(cap>0);
+    std::memcpy(arr, l.begin(), cap*sizeof(int));
+    for (std::size_t i = len/2; i-- > 0; ) down(i, cap);
   }
   
   ~MinHeap() { delete[] arr; }

@@ -13,13 +13,14 @@ inline std::size_t min(std::size_t a, std::size_t b) noexcept {
 class Queue {
 public:
   Queue() noexcept : head(0), len(0), cap(0), arr(nullptr) {}
-  Queue(std::size_t cap) : head(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
-  Queue(std::initializer_list<int> l) : head(0), len(l.size()), cap(len), arr(nullptr) {
-    if (cap) {
-      arr = new int[cap];
-      std::memcpy(arr, l.begin(), cap*sizeof(int));
-    }
+  Queue(std::size_t cap) : head(0), len(0), cap(cap), arr(new int[cap]) { 
+    assert(cap>0);
+  }
+
+  Queue(std::initializer_list<int> l) : head(0), len(l.size()), cap(len), arr(new int[cap]) {
+    assert(cap>0);
+    std::memcpy(arr, l.begin(), cap*sizeof(int));
   }
 
   ~Queue() { delete[] arr; }

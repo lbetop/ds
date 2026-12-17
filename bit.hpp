@@ -6,7 +6,7 @@
 
 class BIT {
 public:
-  BIT(std::size_t n) : n(n), arr(new int[n+1]{}) {}
+  BIT(std::size_t n) : n(n), arr(new int[n+1]{}) { assert(n>0); }
   ~BIT() { delete[] arr; }
 
   int query(std::size_t i) const noexcept {
