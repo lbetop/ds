@@ -4,10 +4,10 @@
 #include <cstddef>
 #include <cassert>
 
-class Bit {
+class BIT {
 public:
-  Bit(size_t n) : n(n), arr(new int[n+1]{}) {}
-  ~Bit() { delete[] arr; }
+  BIT(size_t n) : n(n), arr(new int[n+1]{}) {}
+  ~BIT() { delete[] arr; }
 
   int query(size_t i) const noexcept {
     assert(i<n);
