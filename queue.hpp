@@ -6,14 +6,14 @@
 #include <cstring>
 #include <cassert>
 
-inline size_t min(size_t a, size_t b) noexcept {
+inline std::size_t min(std::size_t a, std::size_t b) noexcept {
   return b < a ? b : a;
 }
 
 class Queue {
 public:
   Queue() noexcept : head(0), len(0), cap(0), arr(nullptr) {}
-  Queue(size_t cap) : head(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
+  Queue(std::size_t cap) : head(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
   Queue(std::initializer_list<int> l) : head(0), len(l.size()), cap(len), arr(nullptr) {
     if (cap) {
@@ -24,7 +24,7 @@ public:
 
   ~Queue() { delete[] arr; }
 
-  size_t size() const noexcept { return len; }
+  std::size_t size() const noexcept { return len; }
 
   int front() const noexcept {
     assert(len>0);
@@ -38,7 +38,7 @@ public:
 
   void push(int a) {
     if (len == cap) grow();
-    size_t id = head + len;
+    std::size_t id = head + len;
     if (id >= cap) id -= cap;
     arr[id] = a;
     ++len;
@@ -59,7 +59,7 @@ public:
       return;
     }
     int* tmp = new int[len];
-    size_t ahead = min(len, cap-head);
+    std::size_t ahead = min(len, cap-head);
     std::memcpy(tmp, arr+head, ahead*sizeof(int));
     if (ahead < len) std::memcpy(tmp+ahead, arr, (len-ahead)*sizeof(int)); 
     delete[] arr;
@@ -81,7 +81,7 @@ private:
     head = 0;
   }
 private:
-  size_t head, len, cap;
+  std::size_t head, len, cap;
   int* arr;  
 };
 

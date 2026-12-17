@@ -9,19 +9,19 @@
 class MinHeap {
 public:
   MinHeap() noexcept : len(0), cap(0), arr(nullptr) {}
-  MinHeap(size_t cap) : len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
+  MinHeap(std::size_t cap) : len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
   MinHeap(std::initializer_list<int> l) : len(l.size()), cap(len), arr(nullptr) {
     if (cap) {
       arr = new int[cap];
       std::memcpy(arr, l.begin(), cap*sizeof(int));
-      for (size_t i = len/2; i-- > 0; ) down(i, cap);
+      for (std::size_t i = len/2; i-- > 0; ) down(i, cap);
     }
   }
   
   ~MinHeap() { delete[] arr; }
 
-  size_t size() const noexcept { return len; }
+  std::size_t size() const noexcept { return len; }
 
   int top() const noexcept {
     assert(len>0);
@@ -63,19 +63,19 @@ public:
   }
 
 private:
-  void up(size_t i) noexcept {
+  void up(std::size_t i) noexcept {
     while (i > 0) {
-      size_t j = (i-1)/2;
+      std::size_t j = (i-1)/2;
       if (arr[i] >= arr[j]) break;
       swap(i, j);
       i = j;
     }
   }
 
-  void down(size_t i, size_t n) noexcept {
+  void down(std::size_t i, std::size_t n) noexcept {
     while (2*i+1 < n) {
-      size_t can = i;
-      size_t l = 2*i+1;
+      std::size_t can = i;
+      std::size_t l = 2*i+1;
       if (arr[l] < arr[can]) can = l;
       if (l + 1 < n && arr[l + 1] < arr[can]) can = l + 1;
       if (can == i) break;
@@ -84,7 +84,7 @@ private:
     }
   }
 
-  void swap(size_t i, size_t j) noexcept {
+  void swap(std::size_t i, std::size_t j) noexcept {
     int tmp = arr[i];
     arr[i] = arr[j];
     arr[j] = tmp;
@@ -103,7 +103,7 @@ private:
   }
 
 private:
-  size_t len, cap;
+  std::size_t len, cap;
   int* arr;
 };
 

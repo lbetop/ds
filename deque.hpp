@@ -6,14 +6,14 @@
 #include <cstring>
 #include <cassert>
 
-inline size_t min(size_t a, size_t b) noexcept {
+inline std::size_t min(std::size_t a, std::size_t b) noexcept {
   return b < a ? b : a;
 }
 
 class Deque {
 public:
   Deque() noexcept : head(0), tail(0), len(0), cap(0), arr(nullptr) {}
-  Deque(size_t cap) : head(0), tail(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
+  Deque(std::size_t cap) : head(0), tail(0), len(0), cap(cap), arr(cap ? new int[cap] : nullptr) {}
 
   Deque(std::initializer_list<int> l) : head(0), tail(0), len(l.size()), cap(len), arr(nullptr) {
     if (cap) {
@@ -25,7 +25,7 @@ public:
 
   ~Deque() { delete[] arr; }
 
-  size_t size() const noexcept { return len; }
+  std::size_t size() const noexcept { return len; }
 
   int front() const noexcept {
     assert(len>0);
@@ -88,7 +88,7 @@ public:
       return;
     }
     int* tmp = new int[len];
-    size_t ahead = min(len, cap-head);
+    std::size_t ahead = min(len, cap-head);
     std::memcpy(tmp, arr+head, ahead*sizeof(int)); 
     if (ahead < len) std::memcpy(tmp+ahead, arr, (tail+1)*sizeof(int));
     delete[] arr;
@@ -110,7 +110,7 @@ private:
     head = 0, tail = len - 1;
   }
 private:
-  size_t head, tail, len, cap;
+  std::size_t head, tail, len, cap;
   int* arr;
 };
 
