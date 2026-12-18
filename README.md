@@ -1,7 +1,7 @@
 ### Notes
 - Simple, general-purpose data structures.
 - Designed to be copy-paste-tuned.
-- Omits some implementations like copy/move or any specific cases.
+- Omits some implementations like copy/move semantics, templates, and any specific cases.
 
 ### Data structures
 - [**Binary Heap**](./min_heap.hpp) (Min Heap)
@@ -9,3 +9,4 @@
 - [**Deque**](./deque.hpp) (Dynamic Circular Deque)
 - [**Fenwick Tree**](./bit.hpp)
 - [**Disjoint Set**](./dsu.hpp)
+- [**Stack**](./stack.hpp)
