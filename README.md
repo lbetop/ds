@@ -10,3 +10,4 @@
 - [**Fenwick Tree**](./bit.hpp)
 - [**Disjoint Set**](./dsu.hpp)
 - [**Stack**](./stack.hpp)
+- [**Bitset**](./bitset.hpp)
