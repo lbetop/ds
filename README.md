@@ -11,3 +11,4 @@
 - [**Disjoint Set**](./dsu.hpp)
 - [**Stack**](./stack.hpp)
 - [**Bitset**](./bitset.hpp)
+- [**Segment Tree**](./segment_tree.hpp) (Recursive)
