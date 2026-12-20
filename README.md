@@ -3,13 +3,15 @@
 - Designed to be copy-paste-tuned.
 - Omits some implementations like copy/move semantics, templates, and any specific cases.
 
-### Data structures
-- [**Binary Heap**](./min_heap.hpp) (Min Heap)
-- [**Queue**](./queue.hpp) (Dynamic Circular Queue)
-- [**Deque**](./deque.hpp) (Dynamic Circular Deque)
-- [**Fenwick Tree**](./bit.hpp)
-- [**Disjoint Set**](./dsu.hpp)
-- [**Stack**](./stack.hpp)
-- [**Bitset**](./bitset.hpp)
-- [**Segment Tree**](./segment_tree.hpp) (Recursive)
-- [**Eytzinger Search Tree**](./eytzinger_tree.hpp)
+### List
+| Data Structure                                    | Description            | C++ std |
+| ------------------------------------------------- | ---------------------- | :-----: |
+| [**Binary Heap**](./min_heap.hpp)                 | Min Heap               |    11   |
+| [**Queue**](./queue.hpp)                          | Dynamic Circular Queue |    11   |
+| [**Deque**](./deque.hpp)                          | Dynamic Circular Deque |    11   |
+| [**Fenwick Tree**](./bit.hpp)                     | Binary Indexed Tree    |    11   |
+| [**Disjoint Set**](./dsu.hpp)                     | Union-Find             |    11   |
+| [**Stack**](./stack.hpp)                          | Dynamic Stack          |    11   |
+| [**Bitset**](./bitset.hpp)                        | BitSet                 |    11   |
+| [**Segment Tree**](./segment_tree.hpp)            | Recursive              |    11   |
+| [**Eytzinger Array**](./eytzinger_array.hpp)      | Static Binary Search   |    17   |
