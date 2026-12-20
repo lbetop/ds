@@ -65,30 +65,27 @@ public:
 
 private:
   void up(std::size_t i) noexcept {
+    int val = arr[i];
     while (i > 0) {
       std::size_t j = (i-1)/2;
-      if (arr[i] >= arr[j]) break;
-      swap(i, j);
+      if (val >= arr[j]) break;
+      arr[i] = arr[j];
       i = j;
     }
+    arr[i] = val;
   }
 
   void down(std::size_t i, std::size_t n) noexcept {
+    int val = arr[i];
     while (2*i+1 < n) {
-      std::size_t can = i;
-      std::size_t l = 2*i+1;
-      if (arr[l] < arr[can]) can = l;
-      if (l + 1 < n && arr[l + 1] < arr[can]) can = l + 1;
-      if (can == i) break;
-      swap(i, can);
+      std::size_t can = 2*i+1;
+      std::size_t r = can+1;
+      if (r < n && arr[r] < arr[can]) can = r;
+      if (arr[can] >= val) break;
+      arr[i] = arr[can];
       i = can;
     }
-  }
-
-  void swap(std::size_t i, std::size_t j) noexcept {
-    int tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
+    arr[i] = val;
   }
 
   void grow() {
