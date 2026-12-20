@@ -1,20 +1,20 @@
-#ifndef EYTZINGER_TREE_HPP
-#define EYTZINGER_TREE_HPP
+#ifndef EYTZINGER_ARRAY_HPP
+#define EYTZINGER_ARRAY_HPP
 
 #include <cstddef>
 #include <cassert>
 #include <new>
 #include <climits>
 
-class EytzingerTree {
+class EytzingerArray {
 public:
-  EytzingerTree(const int* a, std::size_t len) : len(len), arr(new (std::align_val_t{64}) int[len+1]) {
+  EytzingerArray(const int* a, std::size_t len) : len(len), arr(new (std::align_val_t{64}) int[len+1]) {
     assert(a && len>0 && isSorted(a, len));
     arr[0] = INT_MAX; // not found flag
     build(a, 0, 1);
   }
 
-  ~EytzingerTree() { operator delete[](arr, std::align_val_t{64}); }
+  ~EytzingerArray() { operator delete[](arr, std::align_val_t{64}); }
 
   int query(int x) const noexcept {
     std::size_t i = 1;
