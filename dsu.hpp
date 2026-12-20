@@ -33,7 +33,7 @@ public:
     parent[u] = v;
   }
 private:
-  void swap(std::size_t& a, std::size_t& b) noexcept {
+  void swap(std::size_t& a, std::size_t& b) const noexcept {
     std::size_t t = a;
     a = b;
     b = t;

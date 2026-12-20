@@ -12,3 +12,4 @@
 - [**Stack**](./stack.hpp)
 - [**Bitset**](./bitset.hpp)
 - [**Segment Tree**](./segment_tree.hpp) (Recursive)
+- [**Eytzinger Search Tree**](./eytzinger_tree.hpp)
