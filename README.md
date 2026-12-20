@@ -13,5 +13,5 @@
 | [**Disjoint Set**](./dsu.hpp)                     | Union-Find             |    11   |
 | [**Stack**](./stack.hpp)                          | Dynamic Stack          |    11   |
 | [**Bitset**](./bitset.hpp)                        | BitSet                 |    11   |
-| [**Segment Tree**](./segment_tree.hpp)            | Recursive              |    11   |
+| [**Segment Tree**](./segment_tree.hpp)            | Recursive, Range Query |    11   |
 | [**Eytzinger Array**](./eytzinger_array.hpp)      | Static Binary Search   |    17   |
