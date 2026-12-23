@@ -14,4 +14,5 @@
 | [**Stack**](./stack.hpp)                          | Dynamic Stack          |    11   |
 | [**Bitset**](./bitset.hpp)                        | BitSet                 |    11   |
 | [**Segment Tree**](./segment_tree.hpp)            | Recursive, Range Query |    11   |
+| [**Sparse Table**](./sparse_table.hpp)            | RMQ                    |    11   |
 | [**Eytzinger Array**](./eytzinger_array.hpp)      | Static Binary Search   |    17   |
